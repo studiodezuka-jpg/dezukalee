@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://p.typekit.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=169">
+  <script src="assets/js/font.js?v=169"></script>
+  <title>dezukalee</title>
+  <meta name="description" content="dezukalee — moving image, design, writing. Seoul.">
+</head>
+<body>
+<main class="g">
+  
+  <div class="col wcol">
+    <div class="bar in" id="filters" role="group" aria-label="Filter"></div>
+    <div class="stream" id="works"></div>
+  </div>
+</main>
+<script src="assets/js/data.js?v=169"></script>
+<script src="assets/js/common.js?v=169"></script>
+<script src="assets/js/reel.js?v=169"></script>
+<script>
+const keys=["all",...DISCIPLINES.map(d=>d.key)];let cur=keys.includes(location.hash.slice(1))?location.hash.slice(1):"all";page(function render(){const list=worksSorted().filter(w=>cur==="all"||w.disciplines.includes(cur));const n=k=>k==="all"?WORKS.length:WORKS.filter(w=>w.disciplines.includes(k)).length;$("#filters").translate=false;$("#filters").innerHTML=keys.map(k=>`<button type="button" data-k="${k}" class="${k===cur?"on":""}" aria-pressed="${k===cur}">${k==="all"?T("all"):L(discByKey[k],"short")} ${n(k)}</button>`).join("");$("#works").innerHTML=list.map(w=>`
+    <a class="work" href="work.html?id=${w.id}" data-play="${w.id}">
+      ${Reel.screen(w,true)}
+      <span class="cap in"><span class="t" translate="no">${esc(L(w,"title"))}</span><span class="y" translate="no">${adYear(w)}</span><span class="s">${esc(tidy(L(w,"summary")))}</span></span>
+    </a>`).join("");document.title=STUDIO.name;Reel.watch($("#works"))});document.addEventListener("DOMContentLoaded",()=>{const set=k=>{cur=keys.includes(k)?k:"all";history.replaceState(null,"",cur==="all"?location.pathname:"#"+cur)};$("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;set(b.dataset.k);document.dispatchEvent(new Event("redraw"))});addEventListener("hashchange",()=>{set(location.hash.slice(1));document.dispatchEvent(new Event("redraw"))})});
+</script>
+</body>
+</html>

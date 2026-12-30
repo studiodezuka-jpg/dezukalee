@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://p.typekit.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=169">
+  <script src="assets/js/font.js?v=169"></script>
+  <title>Info — dezukalee</title>
+</head>
+<body>
+<main id="info"></main>
+<script src="assets/js/data.js?v=169"></script>
+<script src="assets/js/common.js?v=169"></script>
+<script>
+page(function render(){document.title=`${T("info")} — ${STUDIO.name}`;const sec=(k,body)=>`<section class="sec g"><h2 translate="no">${T(k)}</h2><div class="body"${k==="contact"?' translate="no"':""}>${body}</div></section>`;const list=rows=>`<ul class="list">${rows.map(r=>`<li>${r.map(c=>`<span>${c}</span>`).join("")}</li>`).join("")}</ul>`;const ext=(href,label)=>`<a href="${href}" target="_blank" rel="noopener">${label}</a>`;$("#info").innerHTML=[sec("studio",`<div class="paras">${L(STUDIO,"about").map(p=>`<p>${p.split("\n").map(l=>`<span class="ln">${esc(tidy(l))}</span>`).join(" ")}</p>`).join("")}</div>`),sec("practice",`<ul>${PRACTICE.map(d=>`<li>${esc(tidy(L(d,"name")).replace(/^(.{1,36}:) (.{1,28})$/,(m,a,b)=>PHONE.matches?`${a.replace(/ /g," ")} ${b.replace(/ /g," ")}`:m))}</li>`).join("")}</ul>`),VENUES.length?sec("venues",`<ul>${VENUES.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`):"",NEWS.length?sec("news",list(NEWS.map(n=>[n.date,`${esc(L(n,"title"))}, ${esc(L(n,"place"))}`]))):"",sec("contact",list([[T("email"),STUDIO.email&&`<a href="mailto:${STUDIO.email}">${STUDIO.email}</a>`],[T("phone"),STUDIO.phone],[T("address"),esc(L(STUDIO,"address"))],[T("elsewhere"),[["instagram","Instagram"],["vimeo","Vimeo"],["youtube","YouTube"]].filter(([k])=>STUDIO[k]).map(([k,n])=>ext(STUDIO[k],n)).join(", ")]].filter(r=>r[1])))].join("")});
+</script>
+</body>
+</html>

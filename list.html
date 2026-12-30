@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://p.typekit.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=169">
+  <script src="assets/js/font.js?v=169"></script>
+  <title>Index — dezukalee</title>
+</head>
+<body>
+<main id="list"></main>
+<script src="assets/js/data.js?v=169"></script>
+<script src="assets/js/common.js?v=169"></script>
+<script src="assets/js/reel.js?v=169"></script>
+<script>
+page(function render(){document.title=`${T("index")} — ${STUDIO.name}`;$("#list").innerHTML=`
+    <div class="row th g" translate="no"><span class="c-no">${T("no")}</span><span class="c-t">${T("title")}</span><span class="c-cl">${T("clientOr")}</span><span class="c-ty">${T("type")}</span><span class="c-y">${T("year")}</span></div>`+worksSorted().map(w=>`
+    <a class="row g" href="work.html?id=${w.id}" data-id="${w.id}">
+      <span class="c-no" translate="no">${workNo(w)}</span>
+      <span class="c-t t" translate="no">${esc(L(w,"title"))}</span>
+      <span class="c-cl"${keep(w)}>${esc(L(w,"client"))}</span>
+      <span class="c-ty" translate="no">${w.disciplines.map(k=>L(discByKey[k],"short")).join(", ")}</span>
+      <span class="c-y" translate="no">${adYear(w)}</span>
+    </a>`).join("");Peek.build()});const Peek=(()=>{const can=matchMedia("(hover: hover) and (min-width: 781px)"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;const box=()=>$("#list"),of=id=>$(`.peek[data-id="${id}"]`);let row=null;function build(){row=null;const go=()=>{if(!can.matches||$(".peek"))return;box().insertAdjacentHTML("beforeend",worksSorted().map(w=>`<div class="peek" data-id="${w.id}" aria-hidden="true" hidden>${Reel.screen(w,true)}</div>`).join(""));box().querySelectorAll(".peek img").forEach(i=>{i.loading="eager"})};Peek.need=go;const idle=()=>(window.requestIdleCallback||setTimeout)(go);document.readyState==="complete"?idle():addEventListener("load",idle,{once:true})}function place(p){const l=box(),z=l.currentCSSZoom||1,end=Math.min($("#foot .f1").getBoundingClientRect().top,innerHeight)-15;const r=document.createRange();r.selectNodeContents($(".c-t",row));const long=r.getBoundingClientRect().right>p.getBoundingClientRect().left;const top=row.offsetTop+(long?row.offsetHeight:0),h=p.offsetHeight,line=y2=>Math.floor(y2/15)*15;let y=Math.min(top,line((end-l.getBoundingClientRect().top)/z-h));if(long&&y<top&&row.offsetTop>=h)y=line(row.offsetTop-h);p.style.top=`${Math.max(0,y)}px`}function show(r){if(r===row)return;if(row){const p2=of(row.dataset.id),v2=p2&&$("video",p2);if(p2)p2.hidden=true;if(v2)v2.pause()}row=r;if(!r||!can.matches)return;Peek.need();const p=of(r.dataset.id),v=$("video",p);p.hidden=false;place(p);if(v){v.currentTime=0;if(!still)v.play().catch(()=>{})}}const at=e=>e.target.closest?e.target.closest("a.row"):null;document.addEventListener("pointerover",e=>{if(e.pointerType==="mouse")show(at(e))});document.documentElement.addEventListener("pointerleave",()=>show(null));document.addEventListener("focusin",e=>{const r=at(e);if(r&&r.matches(":focus-visible"))show(r)});document.addEventListener("focusout",e=>{if(at(e)===row)show(null)});for(const t of["load","loadedmetadata"])document.addEventListener(t,()=>{if(row&&of(row.dataset.id))place(of(row.dataset.id))},true);addEventListener("pagehide",()=>show(null));return{build,need:()=>{}}})();
+</script>
+</body>
+</html>

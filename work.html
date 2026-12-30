@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://p.typekit.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=169">
+  <script src="assets/js/font.js?v=169"></script>
+  <title>dezukalee</title>
+</head>
+<body>
+<main id="wd"></main>
+<script src="assets/js/data.js?v=169"></script>
+<script src="assets/js/common.js?v=169"></script>
+<script src="assets/js/reel.js?v=169"></script>
+<script src="assets/js/deck.js?v=169"></script>
+<script>
+if(!new URLSearchParams(location.search).get("id"))location.replace("index.html");const LV=4;let lv=Math.min(+sessionStorage.getItem("itv-lv")||0,LV),wide=lv>0;let deckAt=0;page(function render(){const w=workById(new URLSearchParams(location.search).get("id"));const root=$("#wd");if(!w){root.innerHTML=`<div class="void"><div class="monolith" aria-hidden="true"></div><p>${T("notfound")} <a href="index.html">${T("works")}</a></p></div>`;return}document.title=`${L(w,"title")} — ${STUDIO.name}`;const zl=()=>w.deck?Math.max(lv,2):lv;const list=worksSorted(),i=list.indexOf(w);const prev=list[(i-1+list.length)%list.length],next=list[(i+1)%list.length];const kv=(k,v,as="")=>`<dt class="k" translate="no">${k}</dt><dd class="v"${as}>${v}</dd>`;const tube=false,yt=Reel.tube(w);const ext=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t||u.replace(/^https?:\/\//,""))} ↗</a>`;root.innerHTML=`
+    <div class="g dwrap${zl()?" wide":""}" data-z="${zl()}">
+      <div class="col">
+        <div class="mw">${w.deck?Deck.html(w):`<div class="main${tube?" tube":""}" data-play="${w.id}"${tube?"":` role="button" tabindex="0" aria-pressed="${wide}" aria-label="${wide?T("shrink"):T("expand")}"`}>${Reel.screen(w)}</div>`}</div>
+        ${!w.deck&&w.gallery.length>1?`<div class="stills">${yt?`<figure class="yt">${yt}</figure>`:""}${w.gallery.slice(1).map((r,n)=>`<figure>${frame(r,w.palette[(n+1)%w.palette.length],isFile(r)?`${L(w,"title")} ${n+2}`:`${String(n+2).padStart(2,"0")}  ${r}`)}</figure>`).join("")}</div>`:""}
+      </div>
+      <aside class="side">
+        <nav class="in blk pn" aria-label="Previous / next" translate="no"><a class="k" href="work.html?id=${prev.id}">← ${T("prev")}</a><a class="v" href="work.html?id=${next.id}">${T("next")} →</a></nav>
+        <div class="in blk">
+          <p class="k">${workNo(w)}</p>
+          <h1 class="v" translate="no">${esc(L(w,"title"))}</h1>
+        </div>
+        <dl class="in blk">${kv(T(w.clientAs||"client"),esc(unit(L(w,"client"))),keep(w))}</dl>
+        <dl class="in blk">
+          ${kv(T("type"),w.disciplines.map(k=>`<a href="index.html#${k}">${L(discByKey[k],"short")}</a>`).join(", "),' translate="no"')}
+          ${kv(T("date"),w.date,' translate="no"')}
+          ${kv(T("format"),esc(unit(L(w,"format"))))}
+          ${kv(T("runtime"),esc(unit(L(w,"runtime"))))}
+          ${w.url?kv(T("site"),ext(w.url),' translate="no"'):""}
+          ${w.youtube?kv(T("youtube"),ext(w.youtube,w.youtube.replace(/^https?:\/\/|\?.*$/g,"")),' translate="no"'):""}
+          ${(r=>r?kv(T("ratio"),r):"")(w.ratio||(isFile(w.gallery[0])?"":w.gallery[0]))}
+        </dl>
+        <dl class="in blk" translate="no">${w.credits.map(([k,v])=>kv(esc(tr(k)),esc(unit(tr(v))))).join("")}</dl>
+        <div class="in blk"><div class="full text">${L(w,"body").split("\n\n").map(p=>`<p${p[0]==="『"?' lang="ko" translate="no"':""}>${esc(tidy(p))}</p>`).join("")}</div></div>
+        ${w.screenings.length?`<div class="in blk"><p class="k">${T("venues")}</p><ul class="v">${w.screenings.map(([v,y])=>`<li>${esc(v)}, ${y}</li>`).join("")}</ul></div>`:""}
+      </aside>
+    </div>`;Reel.watch(root);const main=root.querySelector(".main");if(w.deck)window.itvDeck=Deck.init(root,deckAt,n=>{deckAt=n});const set=n=>{lv=Math.max(0,Math.min(LV,n));wide=lv>0;sessionStorage.setItem("itv-lv",lv||"");const d=root.querySelector(".dwrap");d.dataset.z=zl();d.classList.toggle("wide",zl()>0);if(!tube&&!w.deck){main.setAttribute("aria-pressed",wide);main.setAttribute("aria-label",wide?T("shrink"):T("expand"))}};window.itvZoom=d=>set(d===0?0:lv+d);const toggle=on=>{set(on?Math.max(lv,2):0)};if(!tube&&!w.deck)main.addEventListener("click",()=>toggle(!wide));if(!tube&&!w.deck)main.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(!wide)}});onkeydown=e=>{if(w.deck)return window.itvDeck&&window.itvDeck.key(e);if(e.key==="Escape"&&wide)toggle(false)}});
+</script>
+</body>
+</html>
