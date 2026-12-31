@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600&display=swap">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/css/style.css?v=169">
-  <script src="assets/js/font.js?v=169"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=170">
+  <script src="assets/js/font.js?v=170"></script>
   <title>dezukalee</title>
   <meta name="description" content="dezukalee — moving image, design, writing. Seoul.">
 </head>
@@ -22,9 +22,9 @@
     <div class="stream" id="works"></div>
   </div>
 </main>
-<script src="assets/js/data.js?v=169"></script>
-<script src="assets/js/common.js?v=169"></script>
-<script src="assets/js/reel.js?v=169"></script>
+<script src="assets/js/data.js?v=170"></script>
+<script src="assets/js/common.js?v=170"></script>
+<script src="assets/js/reel.js?v=170"></script>
 <script>
 const keys=["all",...DISCIPLINES.map(d=>d.key)];let cur=keys.includes(location.hash.slice(1))?location.hash.slice(1):"all";page(function render(){const list=worksSorted().filter(w=>cur==="all"||w.disciplines.includes(cur));const n=k=>k==="all"?WORKS.length:WORKS.filter(w=>w.disciplines.includes(k)).length;$("#filters").translate=false;$("#filters").innerHTML=keys.map(k=>`<button type="button" data-k="${k}" class="${k===cur?"on":""}" aria-pressed="${k===cur}">${k==="all"?T("all"):L(discByKey[k],"short")} ${n(k)}</button>`).join("");$("#works").innerHTML=list.map(w=>`
     <a class="work" href="work.html?id=${w.id}" data-play="${w.id}">
